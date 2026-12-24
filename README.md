@@ -1,32 +1,51 @@
-# React + TypeScript + Vite
+﻿# Sneha Yadav Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single-page portfolio built with React, TypeScript, Vite, SCSS, and Tailwind CSS. It includes home, work, about, B-roll, and playground views with a persistent background music control.
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requirements: Node.js 20.19+ or 22.12+, and npm.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Type-check and create `dist/` production files |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint |
+
+## Structure
+
+```text
+.
+├── docs/                         Project documentation
+├── public/
+│   ├── assets/{fonts,images/portfolio}/ Static public assets
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── app/                      App shell and route definitions
+│   ├── assets/audio/             Imported audio tracks
+│   ├── components/
+│   │   ├── animations/           Preloader and cursor effects
+│   │   ├── controls/              Persistent music control
+│   │   ├── layout/                Header, menu, and footer
+│   │   └── ui/                    Reusable interface elements
+│   ├── lib/                       Shared helpers
+│   ├── pages/                     Route views, grouped by page
+│   ├── sections/                  Home page sections, grouped by purpose
+│   ├── styles/                    Global styles and design tokens
+│   ├── types/                     TypeScript declarations
+│   └── main.tsx                   Browser entry point
+├── index.html                     Metadata and preloader bootstrap
+├── package.json                   Scripts and dependencies
+└── vite.config.ts                 Vite, React, and Tailwind configuration
+```
+
+See [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md) for details about ownership and how the pieces fit together. Public assets use root-relative URLs such as `/assets/images/portfolio/1.jpeg`; imported audio is processed by Vite.
