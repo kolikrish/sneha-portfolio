@@ -1,0 +1,98 @@
+:root {
+  /* Core palette (cream & editorial purple theme for Sneha) */
+  --cream: #f3f3e9;
+  --purple: #7c3aed;
+  --purple-deep: #6d28d9;
+  --ink: #1c1b1a;
+  --grey: #6b6862;
+  --grey-soft: #a09c92;
+
+  /* Typography */
+  --font-display: Impact, "Anton", "Arial Narrow", sans-serif;
+  --font-mono: "Geist Mono", "SF Mono", Menlo, ui-monospace, monospace;
+  --font-sans: "Geist", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Leckerli One", cursive;
+
+  /* Motion & viewport scaling tokens */
+  --vp-scale: clamp(1, calc(0.4 + 0.6 * (100vw / 1440px)), 1.5);
+  --ease-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-site: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout metrics */
+  --nav-h: calc(64px * var(--vp-scale));
+  --page-pad-x: calc(40px * var(--vp-scale));
+  --gap-block: calc(40px * var(--vp-scale));
+  --gap-head: calc(20px * var(--vp-scale));
+  --lh-monument: 0.9;
+  --s6: 24px;
+  --h1: calc(clamp(72px, calc(28.17px + 11.24vw), 190px) * var(--vp-scale));
+  --h6: calc(clamp(34px, calc(24.34px + 2.48vw), 60px) * var(--vp-scale));
+
+  color: var(--ink);
+  background: var(--cream);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Use tan(atan2()) viewport scaling when supported */
+@supports (width: calc(1px * tan(atan2(100vw, 1440px)))) {
+  :root {
+    --vp-scale: clamp(1, calc(0.4 + 0.6 * tan(atan2(100vw, 1440px))), 1.5);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--purple);
+  color: var(--cream);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-tc,
+  html.has-tc * {
+    cursor: none !important;
+  }
+
+  html.has-tc [data-cursor-hide="true"],
+  html.has-tc [data-cursor-hide="true"] * {
+    cursor: pointer !important;
+  }
+}

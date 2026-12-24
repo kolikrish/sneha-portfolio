@@ -1,0 +1,181 @@
+.wstrip {
+  position: relative;
+  background: var(--cream);
+  margin: 0;
+  padding: 0;
+}
+
+.wstrip-stage {
+  --wcard: min(33.3333vw, calc(100svh - var(--nav-h) - 14svh - 80px * var(--vp-scale)));
+  --wcol-step: calc((100vw - var(--page-pad-x) * 2 - var(--wcard)) / 3);
+  --wpile-top: calc(24px * var(--vp-scale));
+
+  position: relative;
+  width: 100%;
+  padding: clamp(80px, 12vh, 120px) var(--page-pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(40px, 6vh, 64px);
+}
+
+.wstrip-head {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(clamp(52px, calc(32.31px + 5.05vw), 105px) * var(--vp-scale));
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--purple);
+  font-synthesis-weight: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.55s var(--ease-site),
+    transform 0.55s var(--ease-site);
+}
+
+.wstrip.in .wstrip-head {
+  opacity: 1;
+  transform: none;
+}
+
+.wstrip-pile {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.wtile {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  z-index: calc(var(--i, 0) + 1);
+  will-change: transform;
+
+  &:hover {
+    z-index: 20;
+  }
+}
+
+.wtile-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: rgba(160, 156, 146, 0.18);
+  overflow: clip;
+  box-shadow: none;
+  transform: rotate(var(--tilt, 0deg));
+  user-select: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wtile-frame {
+    transition:
+      transform 0.4s var(--ease-site),
+      box-shadow 0.4s var(--ease-site);
+  }
+
+  .wtile:hover .wtile-frame {
+    transform: translateY(calc(-14px * var(--vp-scale))) rotate(0deg) scale(1.04);
+    box-shadow: 0 calc(24px * var(--vp-scale)) calc(48px * var(--vp-scale))
+      rgba(28, 27, 26, 0.28);
+  }
+}
+
+/* Desktop sticky pinned stage where tilted cards rise sequentially over the centered title */
+@media (min-width: 810px) {
+  .wstrip {
+    height: 260svh;
+  }
+
+  .wstrip-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+    display: block;
+    overflow: clip;
+  }
+
+  .wstrip-head {
+    position: absolute;
+    left: var(--page-pad-x);
+    right: var(--page-pad-x);
+    top: calc(50svh - var(--nav-h) * 0.25);
+    white-space: nowrap;
+    translate: 0 calc(24px - 50%);
+    transform: none;
+    transition:
+      opacity 0.55s var(--ease-site),
+      translate 0.55s var(--ease-site);
+  }
+
+  .wstrip.in .wstrip-head {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+
+  .wstrip-pile {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .wtile {
+    position: absolute;
+    pointer-events: auto;
+    width: var(--wcard);
+    height: var(--wcard);
+    left: calc(var(--page-pad-x) + var(--i, 0) * var(--wcol-step));
+    top: calc(
+      max(var(--nav-h) + var(--wpile-top), 50svh - var(--wcard) / 2 - 4svh) +
+        var(--drop, 0) * 0.85svh
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wstrip {
+    height: auto !important;
+  }
+
+  .wstrip-stage {
+    position: relative;
+    height: auto;
+  }
+
+  .wstrip-head {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: 0 -50%;
+    transition: none;
+  }
+
+  .wtile {
+    transform: none !important;
+  }
+
+  .wtile-frame {
+    transition: none;
+  }
+}

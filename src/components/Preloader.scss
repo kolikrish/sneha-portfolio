@@ -1,0 +1,130 @@
+/* #preloader visual structure */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  min-height: 100lvh;
+  background: #000;
+  overflow: clip;
+  user-select: none;
+  transition: opacity 0.48s var(--ease-site);
+
+  &.on {
+    background: transparent;
+  }
+
+  &.is-fading {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.pl-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  &.is-black {
+    background: #000;
+  }
+
+  &.is-purple {
+    background: var(--purple);
+
+    .pl-word {
+      color: #000;
+    }
+  }
+}
+
+.pl-word {
+  position: relative;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  color: var(--purple);
+  text-box: trim-both cap alphabetic;
+  text-transform: uppercase;
+  font-synthesis-weight: none;
+}
+
+.pl-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 100px;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-synthesis-weight: none;
+}
+
+.pl-cut {
+  position: absolute;
+  inset: 0;
+  background-color: #161616;
+  background-repeat: no-repeat;
+  /* Gritty high-contrast B&W film treatment */
+  filter: grayscale(1) contrast(1.42) brightness(0.92);
+
+  &.is-flip {
+    transform: scaleX(-1);
+  }
+
+  &.is-invert {
+    filter: grayscale(1) contrast(1.38) invert(1);
+  }
+
+  /* Tiled 256×256 organic monochrome film grain overlay (inline SVG turbulence data URI) */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.42;
+    background-image: var(--pl-grain-url);
+    background-position: var(--grain-x, 0px) var(--grain-y, 0px);
+    background-size: 256px 256px;
+    background-repeat: repeat;
+  }
+}
+
+.pl-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #000;
+  z-index: 5;
+  transform: scaleY(0);
+  will-change: transform;
+
+  &.is-closing {
+    transition: transform 0.18s cubic-bezier(0.7, 0, 0.84, 0);
+  }
+
+  &.is-opening {
+    transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.pl-bar--t {
+  top: 0;
+  transform-origin: 50% 0;
+}
+
+.pl-bar--b {
+  bottom: 0;
+  transform-origin: 50% 100%;
+}

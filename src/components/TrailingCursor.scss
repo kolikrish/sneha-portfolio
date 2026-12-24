@@ -1,0 +1,82 @@
+.tc-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-site);
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  &.is-hidden {
+    opacity: 0;
+  }
+}
+
+.tc-ball,
+.tc-trail__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(-100px, -100px, 0);
+  transition:
+    background-color 0.22s var(--ease-site),
+    border-color 0.22s var(--ease-site),
+    width 0.24s var(--ease-pop),
+    height 0.24s var(--ease-pop);
+}
+
+.tc-ball {
+  --size: 16px;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+  margin-top: calc(var(--size) / -2);
+  background-color: var(--purple);
+  z-index: 2;
+
+  &[data-tone="purple"] {
+    background-color: var(--ink);
+  }
+
+  &[data-interactive="true"] {
+    --size: 24px;
+    background-color: var(--purple);
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
+  }
+
+  &[data-tone="purple"][data-interactive="true"] {
+    background-color: var(--ink);
+    box-shadow: 0 0 0 2px rgba(28, 27, 26, 0.18);
+  }
+
+  &[data-pressed="true"] {
+    --size: 12px;
+  }
+}
+
+.tc-trail__dot {
+  background-color: var(--purple);
+  z-index: 1;
+
+  &[data-tone="purple"] {
+    background-color: var(--ink);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tc-layer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-trail__dot {
+    display: none;
+  }
+}

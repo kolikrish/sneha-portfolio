@@ -1,0 +1,524 @@
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  background: transparent;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  padding-inline: max(var(--page-pad-x), env(safe-area-inset-left, 0px))
+    max(var(--page-pad-x), env(safe-area-inset-right, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Static purple brand name on the left — intentionally NO hover/load animation */
+.nav-brand {
+  pointer-events: auto;
+  font-family: var(--font-brand);
+  font-size: calc(clamp(28px, 2.2vw + 10px, 38px) * var(--vp-scale));
+  line-height: 1;
+  color: var(--purple);
+  text-decoration: none;
+  user-select: none;
+  letter-spacing: -0.01em;
+}
+
+/* Top-right menu button — 3 horizontal purple bars morphing into a striped heart on hover */
+.nav-burger {
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--purple);
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  margin-right: calc((calc(38px * var(--vp-scale)) - 44px) / 2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+.nav-heart {
+  display: block;
+  width: calc(38px * var(--vp-scale));
+  height: calc(38px * var(--vp-scale));
+  flex: none;
+}
+
+.nav-heart__strip {
+  transition:
+    x 0.42s var(--ease-pop),
+    y 0.42s var(--ease-pop),
+    width 0.42s var(--ease-pop),
+    height 0.42s var(--ease-pop);
+}
+
+.hero {
+  --clip-pad: 0.14em;
+  --clip-rise: 130%;
+  --clip-stagger: 60ms;
+  --dur-pop: 0.6s;
+  --type-at: calc(3 * var(--clip-stagger) + var(--dur-pop));
+
+  position: relative;
+  background: var(--cream);
+  min-height: max(520px, 100svh);
+  height: 100svh;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: min(var(--s6), max(2.84svh, 15px));
+  padding: calc(var(--nav-h) + var(--gap-block)) var(--page-pad-x) var(--gap-block);
+}
+
+.hero-stage {
+  display: contents;
+}
+
+/* Clipped pop-up mask */
+.hero-word {
+  padding-block: var(--clip-pad);
+  margin-block: calc(var(--clip-pad) * -1);
+  overflow: visible clip;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-word__txt {
+  display: inline-block;
+  text-box: trim-both cap alphabetic;
+  transform: translateY(var(--clip-rise));
+  transition: transform var(--dur-pop) var(--ease-pop);
+  transition-delay: calc(var(--i, 0) * var(--clip-stagger));
+  will-change: transform;
+}
+
+.hero.is-live.in .hero-word__txt {
+  transform: none;
+}
+
+/* Giant condensed display words (HELLO, MEET, SNEHA) */
+.hero-word--hello,
+.hero-word--meet,
+.hero-word--sneha {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: min(var(--h1), max(8.53svh, 44px));
+  line-height: 0.78;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--purple);
+  font-synthesis-weight: none;
+}
+
+.hero-word--hello {
+  align-self: flex-start;
+  order: 1;
+}
+
+/* Set display-scale font-size on the clip wrapper so neither {{ first name| }}
+   nor the giant merged name ever gets sliced vertically by overflow: clip. */
+.hero-word--stranger {
+  align-self: flex-end;
+  order: 2;
+  text-align: right;
+  font-size: min(var(--h1), max(8.53svh, 44px));
+  line-height: 1;
+  padding-block: 0.22em;
+  margin-block: -0.22em;
+
+  > .hero-word__txt {
+    text-box: none;
+    line-height: 1;
+  }
+}
+
+.hero-photo {
+  order: 3;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 0;
+}
+
+.hero-word--meet {
+  align-self: flex-start;
+  order: 4;
+}
+
+.hero-byline {
+  order: 5;
+  align-self: flex-end;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(clamp(11px, 10px + 0.38vw, 16px) * var(--vp-scale));
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-box: trim-both cap alphabetic;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-byline__typed {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+.hero-byline__c {
+  position: relative;
+  display: inline-block;
+  visibility: hidden;
+  transition: visibility 0s linear calc(var(--type-at) + var(--t, 0ms));
+}
+
+.hero.is-live.in .hero-byline__c {
+  visibility: visible;
+}
+
+/* Traveling purple typewriter caret */
+.hero-byline__caret {
+  position: absolute;
+  top: -0.24em;
+  bottom: -0.24em;
+  right: -0.14em;
+  width: max(2px, 0.092em);
+  background: var(--purple);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero.is-live.in .hero-byline__c:not([data-last]) .hero-byline__caret {
+  animation:
+    hero-caret-in 0.05s linear calc(var(--type-at) + var(--t, 0ms)) both,
+    hero-caret-hide 0.01s linear calc(var(--type-at) + var(--t, 0ms) + 72ms) forwards;
+}
+
+.hero.is-live.in .hero-byline__c[data-last] .hero-byline__caret {
+  animation:
+    hero-caret-in 0.14s linear calc(var(--type-at) + var(--t, 0ms)) both,
+    hero-caret-out 0.9s linear calc(var(--type-at) + var(--t, 0ms) + 140ms) forwards;
+}
+
+.hero-word--sneha {
+  align-self: flex-end;
+  order: 6;
+}
+
+.hero-word--sneha-sig {
+  overflow: visible;
+  padding-block: 0;
+  margin-block: 0;
+}
+
+.hero-sig-wrap {
+  min-height: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}
+
+.hero-sig-svg {
+  display: block;
+  height: 1.85em !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-top: -0.45em;
+  margin-bottom: -0.45em;
+}
+
+/* Interactive `{{ first name }}` slot */
+.hero-slot-btn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--purple);
+  font: inherit;
+  text-align: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.hero-slot-btn:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 6px;
+}
+
+.hero-placeholder {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: calc(min(var(--h6), max(4.03svh, 21px)) * var(--fit, 1));
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--purple);
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hero-slot-caret {
+  --w: max(2px, 0.08em);
+  display: inline-block;
+  width: var(--w);
+  height: 1.05em;
+  margin-left: 0.06em;
+  margin-right: calc(-1 * (var(--w) + 0.06em));
+  vertical-align: -0.2em;
+  background: var(--ink);
+  animation: 1.06s step-end infinite hero-slot-blink;
+}
+
+.hero-slot-editing {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1.05;
+}
+
+.hero-slot-brace {
+  display: inline;
+  white-space: pre;
+}
+
+.hero-slot-input {
+  appearance: none;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--purple);
+  caret-color: var(--purple);
+  width: calc(var(--len, 1) * 1ch + 0.1em);
+  min-width: 1.1ch;
+  line-height: 1.05;
+}
+
+/* Committed merged name in monumental Impact display type */
+.hero-word--merged {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(min(var(--h1), max(8.53svh, 44px)) * var(--fit, 1));
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--purple);
+  font-synthesis-weight: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hero-merged__rise {
+  display: inline-block;
+  animation: 1.1s var(--ease-site) both hero-merge;
+}
+
+/* Desktop 4:3 container-query stage */
+@media (min-width: 1025px), (min-width: 810px) and (min-aspect-ratio: 4 / 3) {
+  .hero {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 0;
+  }
+
+  .hero-stage {
+    --stage-h: min(
+      calc(100svh - 2 * var(--nav-h)),
+      calc((100vw - 2 * var(--page-pad-x)) / 1.3333),
+      calc((50vw - var(--page-pad-x)) * 1.12)
+    );
+    --hero-hug: 0.12cqw;
+    --hero-name-left: calc(76.29cqw + var(--hero-hug));
+    --hero-name-top: calc(78.7cqh + (var(--lh-monument) - 0.714) * 16.6872cqw);
+
+    display: block;
+    container-type: size;
+    position: relative;
+    height: var(--stage-h);
+    width: calc(var(--stage-h) * 1.3333);
+    transform: translate(-7.63%, -3.71%);
+  }
+
+  .hero-word--hello,
+  .hero-word--meet,
+  .hero-word--sneha {
+    position: absolute;
+    font-size: 16.6872cqw;
+    line-height: 0.78;
+  }
+
+  .hero-word--hello {
+    right: calc(100cqw - 30.85cqw + var(--hero-hug));
+    top: 20cqh;
+    text-align: right;
+    margin-right: -0.0157em;
+  }
+
+  .hero-word--stranger {
+    position: absolute;
+    left: calc(72.25cqw + var(--hero-hug));
+    top: 26.5cqh;
+    text-align: left;
+    margin-left: -0.0137em;
+    font-size: 16.6872cqw;
+    line-height: 0.9;
+  }
+
+  .hero-placeholder {
+    font-size: calc(5.2696cqw * var(--fit, 1));
+    line-height: 1.05;
+  }
+
+  .hero-word--merged {
+    font-size: calc(16.6872cqw * var(--fit, 1));
+    line-height: 0.88;
+  }
+
+  .hero-word--meet {
+    right: calc(100cqw - 31.6cqw + var(--hero-hug));
+    top: 69.3cqh;
+    text-align: right;
+    margin-right: 0.0112em;
+  }
+
+  .hero-word--sneha {
+    left: var(--hero-name-left);
+    top: var(--hero-name-top);
+    text-align: left;
+    margin-left: -0.237em;
+  }
+
+  .hero-word--sneha-sig {
+    left: calc(var(--hero-name-left) - 15cqw);
+  }
+
+  .hero-photo {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 93cqh;
+    width: auto;
+    flex: none;
+    z-index: 0;
+  }
+
+  .hero-byline {
+    position: absolute;
+    z-index: 1;
+    left: calc(var(--hero-name-left) + 0.0475 * 16.6872cqw);
+    bottom: calc(130cqh - var(--hero-name-top) + var(--gap-head));
+    width: max-content;
+    max-width: calc(50vw - var(--page-pad-x) - 0.1957 * 100cqw);
+    justify-content: flex-start;
+    font-size: calc(clamp(12px, 10.51px + 0.38vw, 16px) * var(--vp-scale));
+  }
+}
+
+@keyframes hero-slot-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-merge {
+  0% {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-caret-in {
+  0% {
+    opacity: 1;
+    animation-timing-function: var(--ease-site);
+    transform: scaleY(0.35);
+  }
+  20%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hero-caret-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-caret-out {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-heart__strip {
+    transition: none;
+  }
+
+  .hero-word__txt {
+    transform: none;
+    transition: none;
+  }
+
+  .hero-merged__rise {
+    animation: none;
+  }
+
+  .hero-slot-caret {
+    animation: none;
+  }
+
+  .hero-byline__c {
+    visibility: visible !important;
+    transition: none;
+  }
+
+  .hero-byline__caret {
+    display: none;
+  }
+}

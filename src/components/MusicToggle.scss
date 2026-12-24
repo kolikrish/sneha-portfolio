@@ -1,0 +1,39 @@
+.music-toggle {
+  position: fixed;
+  z-index: 10001;
+  right: var(--page-pad-x);
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(28, 27, 26, 0.2);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 11px/1 var(--font-mono);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-site), color 0.2s var(--ease-site);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+  }
+}
+
+.music-toggle__indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grey-soft);
+
+  &.is-playing {
+    background: var(--purple);
+  }
+}

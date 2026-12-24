@@ -1,0 +1,186 @@
+.hli {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  background: var(--cream);
+}
+
+.hli-stage {
+  position: relative;
+  display: block;
+  min-height: 100svh;
+  background: var(--cream);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: clip;
+  padding: clamp(56px, 8svh, 96px) 0;
+}
+
+.hli-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Repeating dark cursive ink rows behind the giant purple brush words */
+.hli-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 5svh, 64px) clamp(16px, 3vw, 48px);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hli-line {
+  display: grid;
+  grid-template-columns: 0.72fr 0.72fr 0.92fr 1.64fr;
+  align-items: center;
+  gap: clamp(8px, 1.8vw, 28px);
+  font-family: "La Belle Aurore", cursive;
+  font-size: clamp(32px, 5.2vw, 84px);
+  line-height: 0.85;
+  color: var(--ink);
+  white-space: nowrap;
+
+  /* Mobile shows extra tightly stacked rows (~14); desktop keeps exact 7 */
+  &--mobile-extra {
+    display: grid;
+  }
+}
+
+.hli-word-ink {
+  display: block;
+  overflow: visible;
+  text-align: center;
+}
+
+/* 4 bold hand-drawn purple overlay words */
+.hli-overlays {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100svh - clamp(112px, 16svh, 192px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 4svh, 48px) max(var(--page-pad-x), 20px);
+  filter: url(#hire-marker-tooth);
+  pointer-events: none;
+}
+
+.hli-mark {
+  display: inline-block;
+  font-family: "Permanent Marker", cursive;
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--purple);
+  text-transform: uppercase;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(18px) rotate(var(--r, 0deg)) scale(0.96);
+  transition:
+    opacity 0.55s var(--ease-site),
+    transform 0.65s var(--ease-pop);
+  transition-delay: calc(var(--i, 0) * 90ms);
+
+  &--hire {
+    --r: -9deg;
+    font-size: clamp(68px, 16vw, 178px);
+    align-self: flex-start;
+  }
+
+  &--your {
+    --r: 3deg;
+    font-size: clamp(66px, 15vw, 166px);
+    align-self: flex-end;
+  }
+
+  &--unfair {
+    --r: -3deg;
+    font-size: clamp(68px, 15.5vw, 176px);
+    align-self: flex-start;
+  }
+
+  &--advantage {
+    --r: -2deg;
+    font-size: clamp(46px, 11.2vw, 150px);
+    align-self: center;
+  }
+}
+
+.hli.in .hli-mark {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--r, 0deg)) scale(1);
+}
+
+/* Desktop asymmetric 2×2 scatter matching the original screenshot over 7 cursive rows */
+@media (min-width: 810px) {
+  .hli-stage {
+    height: 100svh;
+    min-height: 600px;
+    padding: 0;
+  }
+
+  .hli-lines {
+    justify-content: space-evenly;
+    padding: 6svh clamp(28px, 3.6vw, 60px);
+  }
+
+  .hli-line {
+    font-size: clamp(46px, 5.4vw, 84px);
+
+    &--mobile-extra {
+      display: none;
+    }
+  }
+
+  .hli-overlays {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .hli-mark {
+    position: absolute;
+
+    &--hire {
+      left: 5%;
+      top: 10%;
+      font-size: clamp(82px, 11.2vw, 180px);
+    }
+
+    &--advantage {
+      right: 4%;
+      top: 23%;
+      font-size: clamp(66px, 9.6vw, 156px);
+    }
+
+    &--unfair {
+      left: 8%;
+      bottom: 13%;
+      font-size: clamp(82px, 11.2vw, 180px);
+    }
+
+    &--your {
+      right: 6%;
+      bottom: 17%;
+      font-size: clamp(78px, 10.6vw, 168px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hli-mark {
+    opacity: 1 !important;
+    transition: none;
+    transform: rotate(var(--r, 0deg)) !important;
+  }
+}

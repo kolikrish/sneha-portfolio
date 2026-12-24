@@ -1,0 +1,74 @@
+.edu {
+  padding: clamp(64px, 10svh, 112px) max(var(--page-pad-x), env(safe-area-inset-right, 0px))
+    clamp(80px, 12svh, 132px) max(var(--page-pad-x), env(safe-area-inset-left, 0px));
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.edu-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-block: clamp(44px, 7svh, 76px);
+  border-top: 1px solid rgba(28, 27, 26, 0.14);
+  border-bottom: 1px solid rgba(28, 27, 26, 0.14);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16px * var(--vp-scale));
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s var(--ease-site),
+    transform 0.6s var(--ease-site);
+}
+
+.edu.in .edu-inner {
+  opacity: 1;
+  transform: none;
+}
+
+.edu-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--vp-scale));
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.edu-degree {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(clamp(36px, 4.4vw, 72px) * var(--vp-scale));
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-synthesis-weight: none;
+}
+
+.edu-school {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: calc(clamp(16px, 1.5vw, 22px) * var(--vp-scale));
+  line-height: 1.4;
+  color: var(--purple);
+}
+
+.edu-note {
+  margin: 4px 0 0;
+  max-width: 42em;
+  font-family: var(--font-sans);
+  font-size: calc(15px * var(--vp-scale));
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+}
