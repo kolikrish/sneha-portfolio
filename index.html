@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meet Sneha Yadav. software engineer, designer &amp; content creator.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=La+Belle+Aurore&family=Leckerli+One&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Anti-FOUC black cover & scroll lock */
+      html.pl-cover::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        min-height: 100lvh;
+        z-index: 2147483647;
+        background: #000;
+      }
+      html.pl-lock,
+      html.pl-lock body {
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+    </style>
+    <script>
+      (() => {
+        const navEntry = performance.getEntriesByType?.('navigation')?.[0]
+        const navType = navEntry && 'type' in navEntry ? navEntry.type : 'navigate'
+        const hasParam = new URLSearchParams(location.search).has('preloader')
+        let sameOriginRef = false
+        try {
+          sameOriginRef = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin
+        } catch {}
+        const fresh =
+          hasParam ||
+          navType === 'reload' ||
+          (navType === 'navigate' && !sameOriginRef)
+        const shouldPlay = location.pathname === '/' && navType !== 'back_forward' && fresh
+
+        window.__plActive = shouldPlay
+        if (!shouldPlay) return
+
+        const root = document.documentElement
+        root.classList.add('pl-cover', 'pl-lock')
+
+        const blockKeys = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'])
+        const preventScroll = (e) => e.preventDefault()
+        const preventKeys = (e) => {
+          if (blockKeys.has(e.key)) e.preventDefault()
+        }
+
+        window.addEventListener('wheel', preventScroll, { capture: true, passive: false })
+        window.addEventListener('touchmove', preventScroll, { capture: true, passive: false })
+        window.addEventListener('keydown', preventKeys, { capture: true, passive: false })
+
+        let released = false
+        window.__plRelease = () => {
+          if (released) return
+          released = true
+          root.classList.remove('pl-cover', 'pl-lock')
+          window.removeEventListener('wheel', preventScroll, { capture: true })
+          window.removeEventListener('touchmove', preventScroll, { capture: true })
+          window.removeEventListener('keydown', preventKeys, { capture: true })
+        }
+
+        // Safety fallbacks
+        setTimeout(() => root.classList.remove('pl-cover'), 10000)
+        setTimeout(() => {
+          if (!document.getElementById('preloader')) {
+            window.__plRelease?.()
+            return
+          }
+          let tries = 0
+          const poll = setInterval(() => {
+            tries += 1
+            if (!document.getElementById('preloader') || tries > 30) {
+              clearInterval(poll)
+              window.__plRelease?.()
+            }
+          }, 500)
+        }, 15000)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
