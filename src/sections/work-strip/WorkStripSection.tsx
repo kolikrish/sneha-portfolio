@@ -1,20 +1,67 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import communityImg from '@/assets/workstrip/community.jpg'
+import contentImg from '@/assets/workstrip/content.jpg'
+import photographyImg from '@/assets/workstrip/photography.jpg'
+import travelImg from '@/assets/workstrip/travel.jpg'
 import '@/sections/work-strip/WorkStripSection.scss'
 
 interface WorkTile {
   src: string
   alt: string
+  title: string
+  subtitle: string
+  handle: string
+  meta: string
+  pill: string
   tilt: string
   drop: number
 }
 
-// Card order, tilt angles, and vertical drop stagger
-// using Sneha Yadav's real photos from public/
 const WORK_TILES: WorkTile[] = [
-  { src: '/assets/images/portfolio/2.jpeg', alt: 'Abhyudaya Coding Club and IndoriX whiteboard planning', tilt: '-3deg', drop: 0 },
-  { src: '/assets/images/portfolio/4.jpeg', alt: 'Sneha Yadav behind Nikon DSLR camera', tilt: '1deg', drop: 14 },
-  { src: '/assets/images/portfolio/7.jpeg', alt: 'Mumbai transit frames', tilt: '-2deg', drop: 6 },
-  { src: '/assets/images/portfolio/1.jpeg', alt: 'SVVV Indore campus fest night', tilt: '4deg', drop: 9 },
+  {
+    src: communityImg,
+    alt: 'Abhyudaya Coding Club and IndoriX community work',
+    title: 'Community',
+    subtitle: '#IndoriX · Coding Club',
+    handle: '@abhyudaya',
+    meta: 'Tech & Design',
+    pill: '+ Case Study',
+    tilt: '-3deg',
+    drop: 0,
+  },
+  {
+    src: contentImg,
+    alt: 'Content creation and reels by Sneha Yadav',
+    title: 'Content',
+    subtitle: 'Visual Storytelling',
+    handle: '@sneha_031',
+    meta: 'Creator Feed',
+    pill: '+ More Info',
+    tilt: '1deg',
+    drop: 14,
+  },
+  {
+    src: photographyImg,
+    alt: 'Photography and portrait framing',
+    title: 'Photography',
+    subtitle: 'Nikon · Portraits',
+    handle: '@sneha.ze',
+    meta: 'Editorial',
+    pill: '+ Frames',
+    tilt: '-2deg',
+    drop: 6,
+  },
+  {
+    src: travelImg,
+    alt: 'Mumbai and coastal travel frames',
+    title: 'Travel',
+    subtitle: 'Groww · Mumbai',
+    handle: '@sneha_031',
+    meta: 'On The Move',
+    pill: '+ B-Roll',
+    tilt: '4deg',
+    drop: 9,
+  },
 ]
 
 function clamp(min: number, max: number, value: number) {
@@ -80,7 +127,6 @@ export function WorkStripSection() {
       const maxScroll = Math.max(1, section.offsetHeight - vh)
       const pinProgress = clamp(0, 1, -rect.top / maxScroll)
 
-      // Sequential left-to-right rise from below the viewport over the centered heading
       const startBase = 0.04
       const stagger = 0.17
       const span = 0.31
@@ -131,7 +177,7 @@ export function WorkStripSection() {
         <ul className="wstrip-pile">
           {WORK_TILES.map((tile, idx) => (
             <li
-              key={tile.src}
+              key={tile.title}
               ref={(el) => {
                 tileRefs.current[idx] = el
               }}
@@ -144,9 +190,38 @@ export function WorkStripSection() {
                 } as CSSProperties
               }
             >
-              {/* Static display frame only — no links or modals */}
               <div className="wtile-frame" data-cursor-tone="photo">
-                <img src={tile.src} alt={tile.alt} loading="lazy" />
+                <img className="wtile-img" src={tile.src} alt={tile.alt} loading="lazy" />
+
+                {/* Subtle top scrim for centered title + status line */}
+                <div className="wtile-top-scrim" aria-hidden="true" />
+                <div className="wtile-top">
+                  <h3 className="wtile-title">{tile.title}</h3>
+                  <p className="wtile-sub">
+                    <span className="wtile-spark" aria-hidden="true" />
+                    <span>{tile.subtitle}</span>
+                  </p>
+                </div>
+
+                {/* Subtle bottom gradient scrim for legibility */}
+                <div className="wtile-bottom-scrim" aria-hidden="true" />
+
+                {/* Bottom creator bar + white pill matching reference card */}
+                <div className="wtile-bottom">
+                  <div className="wtile-author">
+                    <img
+                      className="wtile-avatar"
+                      src={tile.src}
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <div className="wtile-author-text">
+                      <span className="wtile-handle">{tile.handle}</span>
+                      <span className="wtile-meta">{tile.meta}</span>
+                    </div>
+                  </div>
+                  <span className="wtile-pill">{tile.pill}</span>
+                </div>
               </div>
             </li>
           ))}

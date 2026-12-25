@@ -1,5 +1,6 @@
-import Lenis from 'lenis'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type Lenis from 'lenis'
+import { getLenis } from '@/lib/lenis'
 import { MusicToggle } from '@/components/controls/MusicToggle'
 import { ContentSection } from '@/sections/content/ContentSection'
 import { EducationSection } from '@/sections/education/EducationSection'
@@ -11,6 +12,7 @@ import { HeroSection } from '@/sections/hero/HeroSection'
 import { HireSection } from '@/sections/hire/HireSection'
 import { Preloader } from '@/components/animations/Preloader'
 import { QuoteSection } from '@/sections/quote/QuoteSection'
+import { ScrollGallerySection } from '@/sections/scroll-gallery/ScrollGallerySection'
 import { ServicesSection } from '@/sections/services/ServicesSection'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { TrailingCursor } from '@/components/animations/TrailingCursor'
@@ -35,17 +37,12 @@ const App = () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion) return
 
-    const lenis = new Lenis({
-      autoRaf: true,
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    })
+    const lenis = getLenis()
 
     lenisRef.current = lenis
 
     return () => {
-      lenis.destroy()
+      // lenis is a shared singleton — do not destroy it here.
       lenisRef.current = null
     }
   }, [])
@@ -105,9 +102,10 @@ const App = () => {
           <HeroSection ready={!showPreloader} />
           <QuoteSection />
           <ServicesSection onNavigate={navigateTo} />
-          <WorkStripSection />
           <ExperienceSection />
           <EducationSection />
+          <WorkStripSection />
+          <ScrollGallerySection />
           <ContentSection />
           <FaqSection />
           <HireSection />
